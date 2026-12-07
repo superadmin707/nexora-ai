@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Nexora AI — practical AI tools for students, creators and freelancers.">
+  <title>Nexora AI — Intelligence. Productivity. Possibilities.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Nexora AI home"><span class="brand-mark">N</span><span>NEXORA<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="tools"><span>✧</span> All AI tools</button>
+      <button class="nav-item" data-view="saved"><span>☆</span> AI History</button>
+      <button class="nav-item" data-view="favourites"><span>☆</span> Favourite Tools</button>
+      <div class="side-label" id="admin-label" style="display:none;">
+    ADMINISTRATION
+</div>
+
+<button class="nav-item" data-view="admin" id="adminNav" style="display:none;">
+    <span>⚙</span> Control Centre
+</button>
+      <div class="side-label category-label">CATEGORIES</div>
+      <button class="nav-item category" data-category="Productivity"><span>✦</span> Productivity</button>
+      <button class="nav-item category" data-category="Students"><span>▤</span> Students</button>
+      <button class="nav-item category" data-category="Freelancers"><span>⌘</span> Freelancers</button>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="spark">✧</div><strong>Make more happen</strong><p>Unlock more AI usage with Nexora Pro.</p><button id="upgradeBtn">Explore plans <span>→</span></button></div>
+        <div class="profile"><div class="avatar">G</div><div><strong>Guest workspace</strong><small>Free plan</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+    <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="breadcrumb">
+        Workspace <span>/</span> <strong id="crumb">Overview</strong>
+    </div>
+
+    <div class="top-actions">
+        <span class="status-dot"></span>
+        <span class="plan-label">FREE PLAN</span>
+        <button class="top-upgrade" id="topUpgrade">Upgrade ↗</button>
+
+        <span id="user-email">Loading account...</span>
+        <button class="top-upgrade" id="logoutBtn">Log out</button>
+    </div>
+</header>
+
+      <section class="page-content" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AI WORKSPACE</div>
+            <h1>Make room for<br><span>what's next.</span></h1>
+            <p>One workspace for sharper ideas, better work and smarter learning. What would you like to create today?</p>
+            <div class="hero-actions"><button class="primary-btn" id="exploreBtn">Explore AI tools <span>→</span></button><span class="hero-note"><i></i> Your ideas, accelerated.</span></div>
+          </div>
+          <div class="orb-scene" aria-hidden="true"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-core"><span>✧</span></div><div class="orb-caption">INTELLIGENCE, IN MOTION</div></div>
+          <div class="hero-grid"></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">BUILT FOR YOUR FLOW</div><h2>What are you working on?</h2></div><button class="text-link" id="viewAll">View all tools <span>→</span></button></div>
+        <div class="category-grid">
+          <button class="category-card" data-category="Productivity"><span class="cat-icon purple">✦</span><span><strong>Productivity</strong><small>Write, plan and create</small></span><b>↗</b></button>
+          <button class="category-card" data-category="Students"><span class="cat-icon blue">▤</span><span><strong>For students</strong><small>Learn with more clarity</small></span><b>↗</b></button>
+          <button class="category-card" data-category="Freelancers"><span class="cat-icon pink">⌘</span><span><strong>For freelancers</strong><small>Work smarter, grow faster</small></span><b>↗</b></button>
+        </div>
+
+        <div class="section-heading tools-heading"><div><div class="eyebrow">A GOOD PLACE TO START</div><h2>Popular tools</h2></div><span class="muted">A few ways to get moving</span></div>
+        <div class="tools-grid" id="popularGrid"></div>
+        <footer>© 2026 NEXORA AI <span>Built for possibilities.</span><a href="mailto:hello@nexora.example">Contact</a></footer>
+      </section>
+
+      <section class="page-content hidden" id="toolsView">
+        <div class="page-intro"><div class="eyebrow">THE TOOLKIT</div><h1>Find your <span>flow.</span></h1><p>Choose a tool and turn your next idea into something useful.</p></div>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="All">All tools</button><button class="filter-chip" data-filter="Productivity">Productivity</button><button class="filter-chip" data-filter="Students">Students</button><button class="filter-chip" data-filter="Freelancers">Freelancers</button></div>
+        <div class="tools-grid" id="allToolsGrid"></div>
+      </section>
+
+      
+<section class="page-content hidden" id="savedView">
+    <div class="page-intro">
+        <div class="eyebrow">YOUR AI ACTIVITY</div>
+        <h1>AI <span>History.</span></h1>
+        <p>Revisit your previous AI conversations and generated responses.</p>
+    </div>
+
+    <div id="historyList">
+        <p>Loading your AI history...</p>
+    </div>
+</section>
+<section class="page-content hidden" id="favouritesView">
+    <div class="page-intro">
+        <div class="eyebrow">YOUR COLLECTION</div>
+        <h1>Favourite <span>Tools.</span></h1>
+        <p>All your bookmarked AI tools in one place.</p>
+    </div>
+
+    <div class="tools-grid" id="favouritesGrid"></div>
+</section>
+
+      <section class="page-content hidden" id="adminView">
+
+    <div class="page-intro">
+        <div class="eyebrow">NEXORA AI MANAGEMENT</div>
+        <h1>Control <span>Centre.</span></h1>
+        <p>Welcome to your platform administration dashboard.</p>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">PLATFORM OVERVIEW</div>
+            <h2>Dashboard Statistics</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <span class="cat-icon purple">♙</span>
+            <span>
+                <strong>Total Users</strong>
+                <small id="totalUsers">Loading...</small>
+            </span>
+        </div>
+
+        <div class="category-card">
+            <span class="cat-icon blue">⚙</span>
+            <span>
+                <strong>Administrators</strong>
+                <small id="adminUsers">Loading...</small>
+            </span>
+        </div>
+
+       <div class="category-card">
+    <span class="cat-icon pink">✧</span>
+    <span>
+        <strong>Platform Status</strong>
+        <small>Operational</small>
+    </span>
+</div>
+
+<div class="category-card">
+    <span class="cat-icon purple">✦</span>
+    <span>
+        <strong>Total AI Generations</strong>
+        <small id="totalGenerations">Loading...</small>
+    </span>
+</div>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">PLATFORM INSIGHTS</div>
+            <h2>Most-used AI Tools</h2>
+        </div>
+    </div>
+
+    <div class="tools-grid" id="topAITools">
+        <p>Loading tool statistics...</p>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">ACCOUNT MANAGEMENT</div>
+            <h2>Registered Users</h2>
+        </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+    <input
+        type="search"
+        id="userSearch"
+        placeholder="Search users by name or email..."
+        style="width:100%;max-width:450px;padding:14px;border-radius:10px;border:1px solid #333;background:#151525;color:white;"
+    >
+</div>
+
+<div class="tools-grid" id="adminUserList">
+    Loading registered users...
+</div>
+
+</section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="toolModal">
+    <div class="tool-modal">
+      <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow" id="modalCategory">AI TOOL</div>
+      <h2 id="modalTitle">Tool name</h2><p id="modalDescription"></p>
+      <label for="promptInput" id="inputLabel">Tell us what you need</label>
+      <textarea id="promptInput" rows="5" placeholder="Add a few details to get started..."></textarea>
+      <div class="modal-bottom"><span class="demo-note">Preview mode · AI connection not configured</span><button class="primary-btn" id="generateBtn">Create draft <span>✧</span></button></div>
+      <div class="result-box hidden" id="resultBox"><strong>Draft preview</strong><p id="resultText"></p><button id="copyBtn" class="text-link">Copy text ↗</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="plansModal">
+    <div class="tool-modal plans-modal"><button class="close-modal" id="closePlans">×</button><div class="eyebrow">SIMPLE MEMBERSHIP</div><h2>Choose your <span>momentum.</span></h2><p>Plans are proposed and are not available for purchase in this preview.</p><div class="plan-list"><div><strong>Free</strong><b>₹0 <small>/ month</small></b><p>Explore the core toolkit.</p></div><div class="featured-plan"><strong>Pro</strong><b>₹149 <small>/ month</small></b><p>More usage for everyday work.</p></div><div><strong>Premium</strong><b>₹299 <small>/ month</small></b><p>Advanced workflows and higher limits.</p></div></div></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+ <script src="app.js?v=2"></script>
+<!-- NEXORA AI Authentication -->
+<div id="auth-section" style="
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    z-index:9999;
+">
+    <button onclick="document.getElementById('auth-modal').style.display='flex'"
+    style="
+        padding:14px 25px;
+        border:0;
+        border-radius:10px;
+        background:#635bff;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+    ">
+        Sign In
+    </button>
+</div>
+
+<div id="auth-modal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    z-index:10000;
+    align-items:center;
+    justify-content:center;
+">
+    <div style="
+        background:#171729;
+        padding:30px;
+        border-radius:18px;
+        width:320px;
+        color:white;
+        text-align:center;
+    ">
+        <h2>NEXORA AI</h2>
+        <p>Welcome back. Sign in to continue.</p>
+
+        <input id="auth-email" type="email"
+        placeholder="Email address"
+        style="width:90%;padding:12px;margin:8px 0;">
+
+        <input id="auth-password" type="password"
+        placeholder="Password"
+        style="width:90%;padding:12px;margin:8px 0;">
+
+        <button onclick="loginUser()">Sign In</button>
+        <button onclick="registerUser()">Create Account</button>
+
+        <button onclick="googleLogin()">Continue with Google</button>
+
+        <p id="auth-message"></p>
+
+        <button onclick="document.getElementById('auth-modal').style.display='none'">
+            Close
+        </button>
+    </div>
+</div>
+
+</body>
+</html>

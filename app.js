@@ -196,13 +196,25 @@ function openTool(id, previousPrompt = "") {
     $("#promptInput").value = previousPrompt;
     $("#resultBox").classList.add("hidden");
     $("#toolModal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
 }
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("nexoraSaved",JSON.stringify(saved));render();}
 document.addEventListener("click",e=>{const open=e.target.closest("[data-open]");const save=e.target.closest("[data-save]");const cat=e.target.closest("[data-category]");const nav=e.target.closest("[data-view]");if(open)openTool(open.dataset.open);if(save)toggleSave(save.dataset.save);if(nav)showView(nav.dataset.view);if(cat){showView("tools");$$(".filter-chip").forEach(b=>b.classList.toggle("selected",b.dataset.filter===cat.dataset.category));filterTools(cat.dataset.category);}});
 function filterTools(category){$("#allToolsGrid").innerHTML=tools.filter(t=>category==="All"||t.category===category).map(card).join("");}
 $$(".filter-chip").forEach(b=>b.addEventListener("click",()=>{$$(".filter-chip").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");filterTools(b.dataset.filter)}));
 $("#exploreBtn").onclick=()=>showView("tools");$("#viewAll").onclick=()=>showView("tools");$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
-$("#closeModal").onclick=()=>$("#toolModal").classList.add("hidden");$("#toolModal").addEventListener("click",e=>{if(e.target.id==="toolModal")$("#toolModal").classList.add("hidden")});
+function closeToolModal() {
+    $("#toolModal").classList.add("hidden");
+    document.body.style.overflow = "";
+}
+
+$("#closeModal").onclick = closeToolModal;
+
+$("#toolModal").addEventListener("click", e => {
+    if (e.target.id === "toolModal") {
+        closeToolModal();
+    }
+});
 function openPlans(){$("#plansModal").classList.remove("hidden")}$("#upgradeBtn").onclick=openPlans;$("#topUpgrade").onclick=openPlans;$("#closePlans").onclick=()=>$("#plansModal").classList.add("hidden");$("#plansModal").addEventListener("click",e=>{if(e.target.id==="plansModal")$("#plansModal").classList.add("hidden")});
 $("#generateBtn").onclick = async () => {
     const prompt = $("#promptInput").value.trim();
